@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></>MMO</title>
+<style>
+/* ----- General ----- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+title{
+  color: #38bdf8;
+}
+
+body {
+  background: #0f172a;
+  color: white;
+  line-height: 1.6;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #1e293b;
+  padding: 15px;
+  text-align: center;
+  z-index: 1000;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #38bdf8;
+}
+
+header {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-image: url(https://images.pexels.com/photos/2653362/pexels-photo-2653362.jpeg?cs=srgb&dl=pexels-harold-vasquez-853421-2653362.jpg&fm=jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+header h1 {
+  font-size: 4em;
+  animation: fadeInDown 2s;
+}
+
+header p {
+  font-size: 1.3em;
+  margin-top: 10px;
+  animation: fadeInUp 2s;
+}
+
+section {
+  padding: 120px 20px; /* increased padding for vertical length */
+  text-align: center;
+}
+
+h2 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  color: #38bdf8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ----- Gallery ----- */
+#gallery {
+  background: #0f172a;
+}
+
+.scroll-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  scroll-snap-type: x mandatory;
+  padding: 20px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-container img {
+  flex: 0 0 auto;
+  width: 500px;
+  height: 300px;
+  border-radius: 20px;
+  object-fit: cover;
+  scroll-snap-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.scroll-container img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ----- Chatbot ----- */
+#chatbotButton {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #38bdf8;
+  color: #000;
+  padding: 12px 16px;
+  border-radius: 50px;
+  cursor: pointer;
+  z-index: 1000;
+  font-weight: bold;
+}
+
+#chatbot {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 350px;
+  background: #1e293b;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  display: none;
+  z-index: 1000;
+}
+
+#chatHeader {
+  background: #38bdf8;
+  padding: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#chatBox {
+  height: 250px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #0f172a;
+}
+
+.msg {
+  margin: 5px 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  max-width: 80%;
+  word-wrap: break-word;
+}
+
+.user {
+  background: #38bdf8;
+  color: #fff;
+  margin-left: auto;
+  border-bottom-right-radius: 6px;
+}
+
+.bot {
+  background: #facc15;
+  color: #000;
+  margin-right: auto;
+  border-bottom-left-radius: 6px;
+}
+
+#chatInputBox {
+  display: flex;
+}
+
+#chatInput {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+  border-radius: 0;
+}
+
+#sendBtn {
+  padding: 10px;
+  background: #38bdf8;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  border-radius: 0;
+}
+
+/* ----- Animations ----- */
+@keyframes fadeInDown {
+  0% { opacity: 0; transform: translateY(-30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+a { color: #ffffff; }
+</style>
+</head>
+<body>
+
+<!--navigation-->
+<nav>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#work">Our Work</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!--hero-->
+<header>
+  <h1>Welcome to M.M.O.</h1>
+  <p>Your request, our best</p>
+</header>
+
+<!--about-->
+<section id="about">
+  <h2>About Us</h2>
+  <p>M.M.O. is a global company creating websites, games, and animations with passion and creativity.</p>
+</section>
+
+<!--services-->
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="grid">
+    <div class="card">Professional Websites</div>
+    <div class="card">Interactive Games</div>
+    <div class="card">Stunning Animations</div>
+    <div class="card">Creative Art</div>
+    <div class="card">Intense Novels</div>
+    <div class="card">Multilingual Services</div>
+  </div>
+</section>
+
+<!--work-->
+<section id="work">
+  <h2>Our Work</h2>
+  <div class="grid">
+    <div class="card"><a href="https://mmocorp.github.io/globe-the-ultimate-web-finder-/">globe-the-ultimate-web-finder</a></div>
+    <div class="card"><a href="https://mmocorp.github.io/persistent-file-system-mmo/">mmo file system</a></div>
+    <div class="card"><a href="https://mmocorp.github.io/PAGEFORGE-MMO/">PAGEFORGE-MMO</a></div>
+  </div>
+</section>
+
+<!--gallery-->
+<section id="gallery">
+  <h2>Our Gallery</h2>
+  <div class="scroll-container">
+    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cHJvZ3JhbW1pbmd8ZW58MHx8MHx8fDA%3D" alt="Programming Image">
+    <img src="https://pixelz.cc/wp-content/uploads/2019/01/computer-programming-source-code-uhd-4k-wallpaper.jpg" alt="Code Wallpaper">
+    <img src="https://images.pexels.com/photos/330771/pexels-photo-330771.jpeg?cs=srgb&dl=pexels-markusspiske-330771.jpg&fm=jpg" alt="Coding Workspace">
+  </div>
+</section>
+
+<!--contact us-->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Have a project in mind? Reach out to us!</p>
+  <form id="contactForm">
+    <input type="text" name="user_name" placeholder="Your Name" required style="padding:10px;margin:5px;width:90%;">
+    <input type="email" name="user_email" placeholder="Your Email" required style="padding:10px;margin:5px;width:90%;">
+    <textarea name="message" placeholder="Your Message" required style="padding:10px;margin:5px;width:90%;height:120px;"></textarea>
+    <button type="submit" style="padding:10px 20px;margin-top:10px;background:#38bdf8;color:#000;border:none;border-radius:5px;cursor:pointer;">Send</button>
+  </form>
+  <p id="statusMsg" style="margin-top:10px;"></p>
+</section>
+
+
+<!--script-->
+<script src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+<script>
+emailjs.init("YOUR_USER_ID"); // Replace with your EmailJS user ID
+
+// ---- Chatbot Toggle ----
+const chatbot = document.getElementById("chatbot");
+const chatbotBtn = document.getElementById("chatbotButton");
+chatbotBtn.addEventListener("click", ()=>{ 
+  chatbot.style.display = chatbot.style.display==="none" ? "block" : "none"; 
+});
+document.getElementById("chatHeader").addEventListener("click", ()=>{ chatbot.style.display="none"; });
+
+// ---- Chatbot Logic ----
+const chatBox = document.getElementById("chatBox");
+const input = document.getElementById("chatInput");
+const sendBtn = document.getElementById("sendBtn");
+let memory = [];
+
+function pushMessage(sender,text){
+  const msg = {sender,text};
+  memory.push(msg);
+  renderChat();
+}
+
+function renderChat(){
+  chatBox.innerHTML = "";
+  memory.forEach(m=>{
+    const div = document.createElement("div");
+    div.className = "msg " + m.sender;
+    div.textContent = m.text;
+    chatBox.appendChild(div);
+  });
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function generateReply(text){
+  text = text.toLowerCase();
+  if(text.includes("hi") || text.includes("hello")) return "Hello! 👋";
+  if(text.includes("how are you")) return "I'm just code, but I'm doing great!";
+  if(text.includes("joke")) return "Why do programmers prefer dark mode? Because light attracts bugs! 🐞";
+  return "You said: " + text;
+}
+
+function sendMessage(){
+  const txt = input.value.trim();
+  if(!txt) return;
+  pushMessage("user", txt);
+  input.value = "";
+  setTimeout(()=>{ pushMessage("bot", generateReply(txt)); }, 500);
+}
+
+sendBtn.addEventListener("click", sendMessage);
+input.addEventListener("keypress", e=>{if(e.key==="Enter"){sendMessage();}});
+
+// ---- Contact Form ----
+const contactForm = document.getElementById("contactForm");
+const statusMsg = document.getElementById("statusMsg");
+
+contactForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  emailjs.sendForm("YOUR_SERVICE_ID","YOUR_TEMPLATE_ID", this)
+    .then(() => {
+      statusMsg.textContent = "Message sent successfully! ✅";
+      contactForm.reset();
+    }, (err) => {
+      statusMsg.textContent = "Failed to send message. ❌";
+      console.error(err);
+    });
+});
+</script>
+
+</body>
+</html>
